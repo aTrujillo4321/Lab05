@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+    <h2 class = "name"> NASA Picture of the Day </h2>
+    <h3 class="text-center"><%= podData.title %></h3>
+
+    <div id ="video">
+        <% if (podData.media_type === 'video') { %>
+            <iframe width="560" height="315" src="<%= podData.url %>" frameborder="0" allowfullscreen></iframe>
+        <% } else { %>
+            <img src="<%= podData.url %>" alt="<%= podData.title %>" style="max-width: 700px;">
+            <% if (apodData.hdurl) { %>
+                <p><a href="<%= podData.hdurl %>" target="_blank">View HD Image</a></p>
+            <% } %>
+        <% } %>
+    </div>
+
+    <div id = "explanation">
+        <p><%= podData.explanation %></p>
+        <% if (podData.copyright) { %>
+            <small>Image Credit & Copyright: <%= podData.copyright %></small>
+        <% } %>
+    </div>
+    <footer>
+        <%- include("partials/footer.ejs") %>
+    </footer>
+</body>
+</html>

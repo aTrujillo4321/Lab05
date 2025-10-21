@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<link href="/css/styles.css" rel="stylesheet">
+
+<head>
+    <%- include("partials/head.ejs") %>
+</head>
+
+<body>
+    <%- include("partials/nav.ejs") %>
+    <h2 class = "name">
+        <%= object_name %>
+    </h2>
+
+    <% if (object_name === 'Asteroids') { %>
+        <div id = "asteroid">
+            <p><%= objectInfo.def %></p>
+        </div>
+        <img class = "image" src="<%= objectInfo.image %>" style="max-width: 500px;">
+
+    <% } else if (object_name === 'Comets') { %>
+        <div id = "comet">
+            <p><%= objectInfo.def %></p>
+        </div>
+        <img class = "image" src="<%= objectInfo.image %>" style="max-width: 500px;">
+    <% } %>
+<footer>
+    <%- include("partials/footer.ejs") %>
+</footer>
+</body>
+</html>
